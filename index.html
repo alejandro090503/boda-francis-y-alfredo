@@ -9,7 +9,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Francis &amp; Alfredo · 25 · Enero · 2027">
   <meta property="og:description" content="Después de 7 años y dos mudanzas por fin nos casamos. Confirma tu asistencia.">
-  <meta property="og:image" content="https://boda-francis-y-alfredo.vercel.app/og.jpg?v=2">
+  <meta property="og:image" content="https://boda-francis-y-alfredo.vercel.app/og.jpg?v=3">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -2663,7 +2663,7 @@ html body #footer:not(.dx-on) *,html body #footer:not(.dx-on) *::before,html bod
 <!-- ═══════════════ SOBRE DE APERTURA ═══════════════ -->
 <div id="envelope-screen">
   <img id="envImage" src="sobre.jpg" alt="Sobre de invitación de Francis y Alfredo">
-  <video id="envVideo" src="https://bsjoelxktbvlavfoozhk.supabase.co/storage/v1/object/public/fotos-clientes/audio/boda-francis-alfredo/sobre-apertura.mp4" muted playsinline preload="auto" poster="sobre.jpg"></video>
+  <video id="envVideo" src="https://bsjoelxktbvlavfoozhk.supabase.co/storage/v1/object/public/fotos-clientes/audio/boda-francis-alfredo/sobre-apertura-tela.mp4" muted playsinline preload="auto" poster="sobre.jpg"></video>
   <div class="env-tap" id="envTap">Toca para abrir</div>
 </div>
 
@@ -3346,9 +3346,9 @@ function initEnvelope(){
     if (video.readyState >= 2) play();
     else { video.load(); video.addEventListener('canplay', play, {once:true}); setTimeout(play, 1500); }
     /* el fundido arranca en el segundo 6.4 para encadenar con el final del video (8s) */
-    video.addEventListener('timeupdate', function(){ if (video.currentTime >= 6.4) finish(); });
+    video.addEventListener('timeupdate', function(){ if (video.currentTime >= 2.3) finish(); });
     video.addEventListener('ended', finish, {once:true});
-    setTimeout(finish, 9000);
+    setTimeout(finish, 5000);
   }
   screen.addEventListener('click', onTap, {passive:false});
   screen.addEventListener('touchstart', onTap, {passive:false});
