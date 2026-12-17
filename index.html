@@ -2663,6 +2663,11 @@ html body #calendar{padding-top:38px!important}
 
 html body .loc-wave svg,html body .loc-card svg{animation:none!important}
 html body .gline::after{animation:none!important;display:none!important}
+
+/* clima: tarjeta bien definida y separada de lo que sigue */
+html body .wx-card{background:#FFFDF8!important;border:1.5px solid rgba(153,101,21,.5)!important;box-shadow:0 10px 26px -14px rgba(17,5,59,.35)!important;position:relative;z-index:2;margin-bottom:12px}
+html body .wx-note{opacity:1!important;color:#3b3260!important}
+html body #location{padding-bottom:64px!important}
 </style>
 </head>
 <body>
@@ -3369,7 +3374,7 @@ function initEnvelope(){
     setTimeout(finish, 5000);
   }
   screen.addEventListener('click', onTap, {passive:false});
-  screen.addEventListener('touchstart', onTap, {passive:false});
+  screen.addEventListener('touchend', onTap, {passive:false});
 }
 
 function bootInvitation(){
@@ -4365,7 +4370,7 @@ function toast(msg) {
     if(playing) return;
     audio.volume = 0.32;
     /* preload="none": forzamos la carga dentro del gesto del usuario */
-    if(audio.readyState === 0){ try{ audio.load(); }catch(e){} }
+    try{ audio.preload='auto'; }catch(e){}
     seekStart();
     const pr = audio.play();
     if(pr && pr.then){
@@ -4382,8 +4387,7 @@ function toast(msg) {
             playing = true; btn.classList.add('on'); seekStart();
           }).catch(function(){});
         }, {once:true});
-        document.addEventListener('click',      retry, {once:true});
-        document.addEventListener('touchstart', retry, {once:true});
+        ['click','touchend','pointerup'].forEach(function(ev){ document.addEventListener(ev, retry, {once:true}); });
       });
     } else {
       playing = true; btn.classList.add('on');
@@ -4411,7 +4415,7 @@ function toast(msg) {
    - Si el archivo de la cancion falla (404, host caido, HTML en vez de mp3) se usa una de respaldo. */
 (function(){
   if(window.__elyAudio2) return; window.__elyAudio2=1;
-  var FALLBACK='https://boda-isaac-y-claudia.vercel.app/cancion.mp3';
+  var FALLBACK='https://bsjoelxktbvlavfoozhk.supabase.co/storage/v1/object/public/fotos-clientes/audio/boda-francis-alfredo/cancion-b.mp3';
   var forced=false, gestured=false;
   function A(){ return document.querySelector('audio'); }
   function toFallback(a){
@@ -4428,13 +4432,15 @@ function toast(msg) {
   }
   function kick(a){
     try{ a.muted=false; if(a.volume<0.2) a.volume=0.6; }catch(e){}
-    if(a.paused && a.currentTime===0 && a.readyState===0){ try{ a.preload='auto'; a.load(); }catch(e){} }
+    try{ a.preload='auto'; }catch(e){}
     var p; try{ p=a.play(); }catch(e){ return; }
     if(p && p.catch) p.catch(function(){});
   }
+  var vig=0;
   function onGesture(){
     var a=A(); if(!a) return;
     hook(a); gestured=true;
+    if(!vig){ vig=setTimeout(function(){ var b=A(); if(b && (b.paused || b.currentTime<0.3) && !b.__elyUserPause) toFallback(b); },9000); }
     if(forced) return;
     if(a.paused) kick(a);
     setTimeout(function(){
@@ -4484,7 +4490,8 @@ function toast(msg) {
   } else {
     url='https://archive-api.open-meteo.com/v1/archive?latitude='+LAT+'&longitude='+LON+'&daily=temperature_2m_max,temperature_2m_min,weather_code&hourly=temperature_2m&timezone=America%2FMexico_City&start_date=2026-06-19&end_date=2026-06-19';
   }
-  fetch(url).then(function(r){return r.json();}).then(function(j){
+  var ctl=('AbortController' in window)?new AbortController():null; if(ctl) setTimeout(function(){ctl.abort();},7000);
+  fetch(url,ctl?{signal:ctl.signal}:undefined).then(function(r){return r.json();}).then(function(j){
     var d=j.daily, t=j.hourly.temperature_2m[18];
     pinta(t, d.temperature_2m_max[0], d.temperature_2m_min[0], d.weather_code[0],
       pronostico ? 'Pronóstico para Ecatepec · sábado 19 de junio, 6:00 pm'
