@@ -9,7 +9,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Francis &amp; Alfredo · 19 · Junio · 2027">
   <meta property="og:description" content="Después de 7 años y dos mudanzas por fin nos casamos. Confirma tu asistencia.">
-  <meta property="og:image" content="https://boda-francis-y-alfredo.vercel.app/og.jpg?v=4">
+  <meta property="og:image" content="https://boda-francis-y-alfredo.vercel.app/og.jpg?v=5">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -2645,6 +2645,24 @@ html body #footer:not(.dx-on) *,html body #footer:not(.dx-on) *::before,html bod
 /* fecha límite en una sola pieza centrada */
 html body .rsvp-deadline{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;text-align:center;line-height:1.5}
 html body .rsvp-deadline .rsvp-lim-txt{white-space:nowrap}
+
+/* ═══ AJUSTES DE LA CLIENTA (16-dic) ═══ */
+/* todos los cuadros quietos: sin levitación, sin luz que recorre el filo ni barridos */
+html body .lev,html body .lev-1,html body .lev-2,html body .lev-3,html body .lev-4{animation:none!important;transform:none!important}
+html body .dx-rim i,html body .dx-sheen,html body .dx-sheen i,html body .dx-flare{animation:none!important;display:none!important}
+html body .dx-card,html body .wx-card,html body .loc-card,html body .gf-card,html body .cal,html body .story-card,html body .rsvp-card,html body .fam-grid,html body .fam-god{animation:none!important;transform:none!important}
+/* & centrado entre los nombres de papás y padrinos */
+html body .fam-col-nms{text-align:center;line-height:1.4}
+html body .fam-col-nms .fam-sep{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:28px;line-height:1;margin:7px 0 9px;padding:0;display:block;transform:none}
+
+/* espacios entre secciones: los velos de las juntas no ocupan lugar y se compactan los rellenos */
+html body .fa-jf,html body .ink-bg,html body .ador{position:absolute!important}
+html body #countdown{padding-bottom:52px!important}
+html body #location{padding-top:56px!important;padding-bottom:30px!important}
+html body #calendar{padding-top:38px!important}
+
+html body .loc-wave svg,html body .loc-card svg{animation:none!important}
+html body .gline::after{animation:none!important;display:none!important}
 </style>
 </head>
 <body>
@@ -2875,7 +2893,7 @@ html body .rsvp-deadline .rsvp-lim-txt{white-space:nowrap}
       </svg>
     </div>
 
-    <h3 class="loc-name">Rancho El Rosario</h3>
+    <h3 class="loc-name">Salón de la recepción</h3>
 
     <div class="loc-dual" style="justify-content:center">
       <div class="loc-dual-ev">
@@ -2884,12 +2902,8 @@ html body .rsvp-deadline .rsvp-lim-txt{white-space:nowrap}
       </div>
     </div>
 
-    <p class="loc-addr">Tultepec 28<br>55717 Santiago Teyahualco, Estado de México</p>
-    <a href="https://maps.app.goo.gl/WRRfBBC6ouBSRHSw5" target="_blank" rel="noopener"
-       class="btn" style="max-width:280px;margin:16px auto 0;display:flex">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-      Ver ubicación
-    </a>
+    <p class="loc-addr">Ubicación por confirmar</p>
+    <!-- PENDIENTE: la clienta dijo que el link del formulario (maps.app.goo.gl/WRRfBBC6ouBSRHSw5 = Rancho El Rosario) NO es el salón. Poner nombre, dirección y botón "Ver ubicación" cuando mande el correcto. -->
 
     <div class="loc-wave loc-wave-bot" aria-hidden="true">
       <svg viewBox="0 0 1600 28" preserveAspectRatio="none">
@@ -2929,7 +2943,7 @@ html body .rsvp-deadline .rsvp-lim-txt{white-space:nowrap}
   </div>
   <p class="cal-note">Sábado 19 de junio · 4:45 pm</p>
 
-  <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Boda+de+Francis+%26+Alfredo&amp;dates=20270619T224500Z/20270620T060000Z&amp;details=Ceremonia+religiosa+4:45+pm+en+la+Capilla+del+Sant%C3%ADsimo.+Recepci%C3%B3n+6:30+pm+en+Rancho+El+Rosario.&amp;location=San+Crist%C3%B3bal+Ecatepec%2C+Estado+de+M%C3%A9xico"
+  <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Boda+de+Francis+%26+Alfredo&amp;dates=20270619T224500Z/20270620T060000Z&amp;details=Ceremonia+religiosa+4:45+pm+en+la+Capilla+del+Sant%C3%ADsimo.+Recepci%C3%B3n+6:30+pm.&amp;location=San+Crist%C3%B3bal+Ecatepec%2C+Estado+de+M%C3%A9xico"
      target="_blank" rel="noopener" id="calBtn"
      class="btn btn-olive" style="max-width:310px;margin:0 auto;display:flex">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
@@ -2976,7 +2990,7 @@ html body .rsvp-deadline .rsvp-lim-txt{white-space:nowrap}
     </div>
     <div class="itn-row" data-side="left" style="--i:2">
       <div class="itn-orn"></div><div class="itn-pulse"></div><div class="itn-dot"></div>
-      <div class="itn-inner"><p class="itn-t">6:30 pm</p><p class="itn-ev">Recepción en el salón</p><p class="itn-de">Rancho El Rosario</p></div>
+      <div class="itn-inner"><p class="itn-t">6:30 pm</p><p class="itn-ev">Recepción en el salón</p><p class="itn-de">Ubicación por confirmar</p></div>
     </div>
     <div class="itn-row" data-side="right" style="--i:3">
       <div class="itn-orn"></div><div class="itn-pulse"></div><div class="itn-dot"></div>
@@ -3087,7 +3101,7 @@ html body .rsvp-deadline .rsvp-lim-txt{white-space:nowrap}
   </h3>
   <div class="dcx-grid">
     <div class="dcx-sw" style="--d:0s"><span class="dcx-glow"></span><span class="dcx-dot lt" style="--c:#FFFFFF"></span><span class="dcx-name">Blanco</span></div>
-    <div class="dcx-sw" style="--d:-1.7s"><span class="dcx-glow"></span><span class="dcx-dot lt" style="--c:#ffe2d6"></span><span class="dcx-name">Rosa palo</span></div>
+    <div class="dcx-sw" style="--d:-1.7s"><span class="dcx-glow"></span><span class="dcx-dot lt" style="--c:#E6D6B8"></span><span class="dcx-name">Beige</span></div>
     <div class="dcx-sw" style="--d:-3.4s"><span class="dcx-glow"></span><span class="dcx-dot" style="--c:#b51a00"></span><span class="dcx-name">Rojo</span></div>
   </div>
   <p class="dcx-note">Puedes vestir del color que más te guste; solo te pedimos respetar los colores no permitidos.</p>
@@ -3110,17 +3124,17 @@ html body .rsvp-deadline .rsvp-lim-txt{white-space:nowrap}
   <div class="fam-grid">
     <div class="fam-col">
       <span class="fam-col-role">Padres del Novio</span>
-      <p class="fam-col-nms">Sinecio Pérez López <span class="fam-cross" aria-label="finado">✝</span><br><span class="fam-sep">&amp;</span><br>Rosalinda Madrid López</p>
+      <p class="fam-col-nms">Sinecio Pérez López <span class="fam-cross" aria-label="finado">✝</span><span class="fam-sep">&amp;</span>Rosalinda Madrid López</p>
     </div>
     <div class="fam-col">
       <span class="fam-col-role">Padres de la Novia</span>
-      <p class="fam-col-nms">José Francisco Sánchez Sánchez<br><span class="fam-sep">&amp;</span><br>María Guadalupe Martínez Gaytán</p>
+      <p class="fam-col-nms">José Francisco Sánchez Sánchez<span class="fam-sep">&amp;</span>María Guadalupe Martínez Gaytán</p>
     </div>
   </div>
 
   <div class="fam-god">
     <span class="fam-col-role">Nuestros Padrinos</span>
-    <p class="fam-col-nms">Por confirmar</p>
+    <p class="fam-col-nms">Julio César Zamora Pérez<span class="fam-sep">&amp;</span>Laura Edith Pérez Madrid</p>
   </div>
 </section>
 
