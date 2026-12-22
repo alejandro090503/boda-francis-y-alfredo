@@ -2065,15 +2065,20 @@ body.wheel-dragging{overflow-x:hidden;overscroll-behavior-x:none}
 .cal-note{font-family:'Cormorant Garamond',serif;font-size:18px;font-style:italic;font-weight:600;color:var(--cream);text-align:center;margin:16px 0 22px}
 
 /* Clima */
-.wx-card{max-width:340px;margin:30px auto 0;padding:26px 22px;text-align:center;background:linear-gradient(160deg,#fff 0%,#FCF8F1 60%,#F7E7CE 100%);border:1px solid rgba(153,101,21,.32);border-radius:18px;box-shadow:0 14px 34px rgba(17,5,59,.08)}
-.wx-lbl{display:block;font-family:'Cormorant Garamond',serif;font-size:14px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--gold)}
-.wx-main{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:12px}
-.wx-ico{width:54px;height:54px;color:var(--peach);display:inline-flex}
-.wx-ico svg{width:100%;height:100%}
-.wx-temp{font-family:'Cormorant Garamond',serif;font-size:56px;font-weight:600;line-height:1;color:var(--peach)}
-.wx-desc{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:600;color:var(--cream);margin-top:8px}
-.wx-range{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:600;color:var(--cream);margin-top:4px}
-.wx-note{font-family:'Cormorant Garamond',serif;font-size:15px;font-style:italic;color:var(--cream);opacity:.85;margin-top:8px}
+.wx-card{position:relative;z-index:2;max-width:320px;margin:52px auto 12px;padding:34px 10px 32px;text-align:center;font-family:'Cormorant Garamond',serif;color:#11053b}
+.wx-card::before,.wx-card::after{content:"";position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(153,101,21,.7),transparent)}
+.wx-card::before{top:0}.wx-card::after{bottom:0}
+.wx-lbl{display:block;font-size:14px;font-weight:700;letter-spacing:.24em;text-indent:.24em;text-transform:uppercase;color:#7d510e}
+.wx-main{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:22px}
+.wx-ico{width:46px;height:46px;color:#996515;display:inline-flex}
+.wx-ico svg{width:100%;height:100%;stroke-width:1.3}
+.wx-temp{font-size:72px;font-weight:500;line-height:.9;color:#11053b;font-variant-numeric:lining-nums}
+.wx-desc{font-size:21px;font-weight:600;font-style:italic;margin-top:14px}
+.wx-range{display:flex;justify-content:center;margin-top:16px;font-size:18px;font-weight:600;font-variant-numeric:lining-nums}
+.wx-range span{padding:0 20px}
+.wx-range span+span{border-left:1px solid rgba(153,101,21,.55)}
+.wx-range:empty{display:none}
+.wx-note{font-size:16px;font-weight:600;line-height:1.45;color:#3b3260;margin-top:18px}
 
 /* Regalos */
 .gf-intro{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:500;line-height:1.7;color:var(--cream);text-align:center;max-width:320px;margin:0 auto 24px}
@@ -2665,9 +2670,7 @@ html body .loc-wave svg,html body .loc-card svg{animation:none!important}
 html body .gline::after{animation:none!important;display:none!important}
 
 /* clima: tarjeta bien definida y separada de lo que sigue */
-html body .wx-card{background:#FFFDF8!important;border:1.5px solid rgba(153,101,21,.5)!important;box-shadow:0 10px 26px -14px rgba(17,5,59,.35)!important;position:relative;z-index:2;margin-bottom:12px}
-html body .wx-note{opacity:1!important;color:#3b3260!important}
-html body #location{padding-bottom:64px!important}
+html body #location{padding-bottom:150px!important}
 </style>
 </head>
 <body>
@@ -2898,7 +2901,7 @@ html body #location{padding-bottom:64px!important}
       </svg>
     </div>
 
-    <h3 class="loc-name">Salón de la recepción</h3>
+    <h3 class="loc-name">Rancho El Rosario</h3>
 
     <div class="loc-dual" style="justify-content:center">
       <div class="loc-dual-ev">
@@ -2907,8 +2910,12 @@ html body #location{padding-bottom:64px!important}
       </div>
     </div>
 
-    <p class="loc-addr">Ubicación por confirmar</p>
-    <!-- PENDIENTE: la clienta dijo que el link del formulario (maps.app.goo.gl/WRRfBBC6ouBSRHSw5 = Rancho El Rosario) NO es el salón. Poner nombre, dirección y botón "Ver ubicación" cuando mande el correcto. -->
+    <p class="loc-addr">Tultepec 28<br>55717 Santiago Teyahualco, Estado de México</p>
+    <a href="https://maps.app.goo.gl/WRRfBBC6ouBSRHSw5" target="_blank" rel="noopener"
+       class="btn" style="max-width:280px;margin:16px auto 0;display:flex">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      Ver ubicación
+    </a>
 
     <div class="loc-wave loc-wave-bot" aria-hidden="true">
       <svg viewBox="0 0 1600 28" preserveAspectRatio="none">
@@ -2948,7 +2955,7 @@ html body #location{padding-bottom:64px!important}
   </div>
   <p class="cal-note">Sábado 19 de junio · 4:45 pm</p>
 
-  <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Boda+de+Francis+%26+Alfredo&amp;dates=20270619T224500Z/20270620T060000Z&amp;details=Ceremonia+religiosa+4:45+pm+en+la+Capilla+del+Sant%C3%ADsimo.+Recepci%C3%B3n+6:30+pm.&amp;location=San+Crist%C3%B3bal+Ecatepec%2C+Estado+de+M%C3%A9xico"
+  <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Boda+de+Francis+%26+Alfredo&amp;dates=20270619T224500Z/20270620T060000Z&amp;details=Ceremonia+religiosa+4:45+pm+en+la+Capilla+del+Sant%C3%ADsimo.+Recepci%C3%B3n+6:30+pm+en+Rancho+El+Rosario.&amp;location=San+Crist%C3%B3bal+Ecatepec%2C+Estado+de+M%C3%A9xico"
      target="_blank" rel="noopener" id="calBtn"
      class="btn btn-olive" style="max-width:310px;margin:0 auto;display:flex">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
@@ -2995,7 +3002,7 @@ html body #location{padding-bottom:64px!important}
     </div>
     <div class="itn-row" data-side="left" style="--i:2">
       <div class="itn-orn"></div><div class="itn-pulse"></div><div class="itn-dot"></div>
-      <div class="itn-inner"><p class="itn-t">6:30 pm</p><p class="itn-ev">Recepción en el salón</p><p class="itn-de">Ubicación por confirmar</p></div>
+      <div class="itn-inner"><p class="itn-t">6:30 pm</p><p class="itn-ev">Recepción en el salón</p><p class="itn-de">Rancho El Rosario</p></div>
     </div>
     <div class="itn-row" data-side="right" style="--i:3">
       <div class="itn-orn"></div><div class="itn-pulse"></div><div class="itn-dot"></div>
@@ -4480,7 +4487,7 @@ function toast(msg) {
     document.getElementById('wxIco').innerHTML=ICO[k[0]];
     document.getElementById('wxTemp').textContent=Math.round(t)+'°';
     document.getElementById('wxDesc').textContent=k[1];
-    document.getElementById('wxRange').textContent='Máx '+Math.round(max)+'° · Mín '+Math.round(min)+'°';
+    document.getElementById('wxRange').innerHTML='<span>Máx '+Math.round(max)+'°</span><span>Mín '+Math.round(min)+'°</span>';
     document.getElementById('wxNote').textContent=nota;
   }
   var falta=(new Date(DIA+'T12:00:00-06:00')-Date.now())/864e5;
@@ -4495,9 +4502,9 @@ function toast(msg) {
     var d=j.daily, t=j.hourly.temperature_2m[18];
     pinta(t, d.temperature_2m_max[0], d.temperature_2m_min[0], d.weather_code[0],
       pronostico ? 'Pronóstico para Ecatepec · sábado 19 de junio, 6:00 pm'
-                 : 'Clima de referencia en Ecatepec a mediados de junio · el pronóstico real aparece unos días antes');
+                 : 'Referencia de junio en Ecatepec. El pronóstico real aparece unos días antes.');
   }).catch(function(){
-    pinta(19, 24, 12, 61, 'Clima típico en Ecatepec a mediados de junio · temporada de lluvias, lleva paraguas');
+    pinta(19, 24, 12, 61, 'Clima típico de junio en Ecatepec. Temporada de lluvias, lleva paraguas.');
   });
 })();
 
@@ -4536,7 +4543,7 @@ function toast(msg) {
   }
   /* levitación */
   var n=0;
-  ['.loc-card','.wx-card','#gifts .gf-card','.cal','.story-card'].forEach(function(q){
+  ['.loc-card','#gifts .gf-card','.cal','.story-card'].forEach(function(q){
     document.querySelectorAll(q).forEach(function(el){el.classList.add('lev','lev-'+((n++%4)+1));});
   });
   /* menú */
@@ -4959,7 +4966,7 @@ window.LP_CONFIG={
   (function initBrillo(){
     function capa(padre,cl,hijo,k){var e=document.createElement('i');e.className=cl;e.setAttribute('aria-hidden','true');
       if(hijo){var h=document.createElement('i');h.style.setProperty('--del',(-(k*3.1)).toFixed(1)+'s');e.appendChild(h)}padre.appendChild(e)}
-    var tarjetas='.story-card,.loc-card,.wx-card,.cal,#gifts .gf-card,.fam-grid,.fam-god,.rsvp-card,.rsvp-gracias,#rsvp .gf-card';
+    var tarjetas='.story-card,.loc-card,.cal,#gifts .gf-card,.fam-grid,.fam-god,.rsvp-card,.rsvp-gracias,#rsvp .gf-card';
     document.querySelectorAll(tarjetas).forEach(function(c,k){
       if(c.querySelector(':scope > .dx-rim'))return;
       [].slice.call(c.children).forEach(function(ch){if(getComputedStyle(ch).position==='static')ch.classList.add('dx-up')});
